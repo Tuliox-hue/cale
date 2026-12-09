@@ -1,0 +1,890 @@
+
+/* =====================================
+   SORTER - LIQUID GLASS
+   CONTROL MANUAL
+   ===================================== */
+
+:root {
+    --background: #080808;
+    --text: #f5f5f5;
+    --secondary: #a0a0a0;
+    --glass: rgba(255, 255, 255, 0.06);
+    --border: rgba(255, 255, 255, 0.15);
+    --radius: 26px;
+}
+
+/* =====================================
+   CONFIGURACION GENERAL
+   ===================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+
+    font-family: -apple-system,
+                 BlinkMacSystemFont,
+                 "Segoe UI",
+                 Arial,
+                 sans-serif;
+
+    overflow-x: hidden;
+    isolation: isolate;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled,
+input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+/* =====================================
+   FONDO LIQUID GLASS
+   ===================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+
+    animation: floating 18s
+               ease-in-out infinite alternate;
+}
+
+.orb-1 {
+    width: 450px;
+    height: 450px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    top: -170px;
+    left: -100px;
+}
+
+.orb-2 {
+    width: 400px;
+    height: 400px;
+
+    background: rgba(180, 180, 180, 0.10);
+
+    top: 35%;
+    right: -180px;
+
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 350px;
+    height: 350px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    bottom: -100px;
+    left: 25%;
+
+    animation-delay: -10s;
+}
+
+@keyframes floating {
+
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(50px, 40px);
+    }
+}
+
+/* =====================================
+   CONTENEDOR PRINCIPAL
+   ===================================== */
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: auto;
+    padding: 40px 25px;
+}
+
+/* =====================================
+   EFECTO CRISTAL
+   ===================================== */
+
+.glass {
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.10),
+        rgba(255, 255, 255, 0.025)
+    );
+
+    backdrop-filter: blur(24px) saturate(140%);
+
+    -webkit-backdrop-filter:
+        blur(24px) saturate(140%);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.15),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.03),
+        0 15px 40px rgba(0, 0, 0, 0.30);
+}
+
+/* =====================================
+   ENCABEZADO
+   ===================================== */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 24px 28px;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 58px;
+    height: 58px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #b0b0b0
+    );
+
+    color: #080808;
+
+    border-radius: 18px;
+
+    font-size: 34px;
+    font-weight: 800;
+
+    box-shadow:
+        0 5px 20px rgba(255, 255, 255, 0.12);
+}
+
+.brand h1 {
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: 5px;
+}
+
+.brand p {
+    font-size: 12px;
+    color: var(--secondary);
+
+    margin-top: 4px;
+}
+
+/* =====================================
+   ESTADO DE CONEXION
+   ===================================== */
+
+.connection {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+    padding: 10px 16px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+
+    font-size: 12px;
+    color: var(--secondary);
+
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #777777;
+
+    transition: all 0.3s ease;
+}
+
+.status-dot.connected {
+    background: #ffffff;
+
+    box-shadow:
+        0 0 12px #ffffff;
+}
+
+/* =====================================
+   TITULO DEL CONTROL MANUAL
+   ===================================== */
+
+.section-heading {
+    margin: 45px 0 28px;
+}
+
+.eyebrow {
+    display: block;
+
+    color: var(--secondary);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    margin-bottom: 10px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    font-weight: 650;
+    letter-spacing: -1.5px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: var(--secondary);
+
+    margin-top: 7px;
+}
+
+/* =====================================
+   TARJETAS DE LOS MOTORES
+   ===================================== */
+
+.motor-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.motor-card {
+    padding: 28px;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.motor-card:hover {
+    border-color:
+        rgba(255, 255, 255, 0.28);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+}
+
+.motor-icon {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.20),
+        rgba(255, 255, 255, 0.03)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.motor-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.motor-title h3 {
+    font-size: 18px;
+    font-weight: 650;
+}
+
+.motor-title p {
+    font-size: 12px;
+    line-height: 1.4;
+
+    color: var(--secondary);
+
+    margin-top: 5px;
+}
+
+/* =====================================
+   ESTADOS DE LOS MOTORES
+   ===================================== */
+
+.motor-status {
+    padding: 7px 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    font-size: 10px;
+    color: var(--secondary);
+
+    white-space: nowrap;
+
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.motor-status.running {
+    background: #ffffff;
+    color: #080808;
+
+    box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.12);
+}
+
+.motor-status.waiting {
+    animation: pulse 1s
+               ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.45;
+    }
+}
+
+.separator {
+    height: 1px;
+    margin: 25px 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.18),
+        transparent
+    );
+}
+
+/* =====================================
+   CONTROL DE VELOCIDAD
+   ===================================== */
+
+.speed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 20px;
+}
+
+.speed-header label {
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+.speed-value {
+    font-size: 40px;
+    font-weight: 650;
+    letter-spacing: -2px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* DESLIZADORES */
+
+.speed-slider {
+
+    --progress: 71.43%;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+
+    width: 100%;
+    height: 8px;
+
+    background: linear-gradient(
+        to right,
+        #eeeeee 0%,
+        #eeeeee var(--progress),
+        #383838 var(--progress),
+        #383838 100%
+    );
+
+    border-radius: 20px;
+    outline: none;
+
+    cursor: pointer;
+}
+
+.speed-slider::-webkit-slider-thumb {
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+    border: 1px solid #cccccc;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.5),
+        0 0 10px rgba(255, 255, 255, 0.20);
+
+    transition: transform 0.2s ease;
+}
+
+.speed-slider::-moz-range-thumb {
+
+    width: 25px;
+    height: 25px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+    border: 1px solid #cccccc;
+}
+
+.speed-slider:not(:disabled):active::-webkit-slider-thumb {
+    transform: scale(1.15);
+}
+
+.speed-labels {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 15px;
+
+    font-size: 10px;
+    color: var(--secondary);
+}
+
+/* =====================================
+   SENTIDO DE GIRO
+   ===================================== */
+
+.direction-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 28px 0 18px;
+    padding: 15px;
+
+    background: rgba(0, 0, 0, 0.20);
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.06);
+
+    border-radius: 14px;
+
+    font-size: 12px;
+}
+
+.direction-status span {
+    color: var(--secondary);
+}
+
+.direction-status strong {
+    font-weight: 600;
+}
+
+/* =====================================
+   BOTONES DE LOS MOTORES
+   ===================================== */
+
+.control-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.control-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-height: 55px;
+    padding: 14px 8px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.12),
+        rgba(255, 255, 255, 0.04)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    box-shadow:
+        inset 0 1px 0
+        rgba(255, 255, 255, 0.09);
+
+    transition: all 0.2s ease;
+}
+
+.control-btn:not(:disabled):hover {
+
+    background:
+        rgba(255, 255, 255, 0.16);
+
+    border-color:
+        rgba(255, 255, 255, 0.35);
+
+    transform: translateY(-2px);
+}
+
+.control-btn:not(:disabled):active {
+    transform: scale(0.96);
+}
+
+.control-btn.selected {
+
+    border-color:
+        rgba(255, 255, 255, 0.7);
+
+    background:
+        rgba(255, 255, 255, 0.18);
+}
+
+.btn-icon {
+    font-size: 19px;
+    line-height: 1;
+}
+
+/* BOTON STOP */
+
+.stop-btn {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+/* BOTON CONTINUAR */
+
+.resume-btn {
+
+    color: #080808;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #cccccc
+    );
+}
+
+.resume-btn:not(:disabled):hover {
+    background: #ffffff;
+    color: #080808;
+}
+
+/* MENSAJES DEL MOTOR */
+
+.motor-message {
+    min-height: 18px;
+
+    margin-top: 20px;
+
+    color: var(--secondary);
+
+    font-size: 11px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+/* =====================================
+   PARO GENERAL
+   ===================================== */
+
+.global-stop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 65px;
+
+    margin-top: 25px;
+    padding: 18px;
+
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 650;
+
+    border-radius: 20px;
+
+    transition: all 0.25s ease;
+}
+
+.global-stop:not(:disabled):hover {
+
+    color: #080808;
+    background: #ffffff;
+
+    border-color: #ffffff;
+}
+
+.global-stop:not(:disabled):active {
+    transform: scale(0.98);
+}
+
+/* =====================================
+   PIE DE PAGINA
+   ===================================== */
+
+.footer {
+    padding: 40px 10px 10px;
+
+    text-align: center;
+
+    color: #777777;
+
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.footer p:first-child {
+
+    color: #b0b0b0;
+
+    font-weight: 600;
+}
+
+/* =====================================
+   DISEÑO RESPONSIVO - TABLETS
+   ===================================== */
+
+@media (max-width: 800px) {
+
+    .container {
+        padding: 24px 16px;
+    }
+
+    .motor-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .section-heading {
+        margin: 35px 0 24px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+
+    .header {
+        padding: 20px;
+    }
+}
+
+/* =====================================
+   DISEÑO RESPONSIVO - CELULARES
+   ===================================== */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 15px 12px;
+    }
+
+    .header {
+        flex-wrap: wrap;
+
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .logo {
+        width: 45px;
+        height: 45px;
+
+        border-radius: 13px;
+
+        font-size: 27px;
+    }
+
+    .brand {
+        gap: 12px;
+    }
+
+    .brand h1 {
+        font-size: 22px;
+        letter-spacing: 4px;
+    }
+
+    .brand p {
+        font-size: 10px;
+    }
+
+    .connection {
+        font-size: 10px;
+        padding: 8px 12px;
+    }
+
+    .motor-card {
+        padding: 20px;
+    }
+
+    .motor-title h3 {
+        font-size: 15px;
+    }
+
+    .motor-title p {
+        font-size: 10px;
+    }
+
+    .motor-status {
+        font-size: 9px;
+        padding: 6px 8px;
+    }
+
+    .motor-icon {
+        width: 40px;
+        height: 40px;
+
+        font-size: 12px;
+    }
+
+    .card-header {
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .section-heading {
+        margin: 30px 0 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .section-heading p {
+        font-size: 12px;
+    }
+
+    .speed-value {
+        font-size: 35px;
+    }
+
+    .control-btn {
+        min-height: 55px;
+
+        font-size: 12px;
+    }
+
+    .control-grid {
+        gap: 10px;
+    }
+
+    .global-stop {
+        font-size: 13px;
+    }
+
+    .footer {
+        padding-top: 30px;
+    }
+}
+
+/* =====================================
+   REDUCIR ANIMACIONES
+   ===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080808">
+
+    <title>SORTER | Clasificadora</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- FONDO LIQUID GLASS -->
+
+    <div class="background" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <main class="container">
+
+        <!-- ENCABEZADO -->
+
+        <header class="header glass">
+
+            <div class="brand">
+
+                <div class="logo">S</div>
+
+                <div>
+                    <h1>SORTER</h1>
+                    <p>Marble Classification System</p>
+                </div>
+
+            </div>
+
+            <div class="connection">
+
+                <span id="connection-dot"
+                      class="status-dot"></span>
+
+                <span id="connection-status">
+                    Desconectado
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- CONTROL MANUAL -->
+
+        <section id="manual-mode">
+
+           
+
+            </div>
+
+            <div class="motor-grid">
+
+                <!-- MOTOR 1: SELECTOR -->
+
+                <article class="motor-card glass">
+
+                    <div class="card-header">
+
+                        <div class="motor-icon">M1</div>
+
+                        <div class="motor-title">
+
+                            <h3>Motor selector</h3>
+
+                            <p>
+                                Mecanismo de clasificación
+                            </p>
+
+                        </div>
+
+                        <span id="m1-status"
+                              class="motor-status">
+                            Sin conexión
+                        </span>
+
+                    </div>
+
+                    <div class="separator"></div>
+
+                    <!-- VELOCIDAD MOTOR 1 -->
+
+                    <div class="speed-header">
+
+                        <label for="m1-speed">
+                            Velocidad PWM
+                        </label>
+
+                        <div class="speed-value">
+                            <span id="m1-speed-value">50</span>%
+                        </div>
+
+                    </div>
+
+                    <input type="range"
+                           id="m1-speed"
+                           class="speed-slider"
+                           min="0"
+                           max="70"
+                           step="1"
+                           value="50"
+                           disabled>
+
+                    <div class="speed-labels">
+
+                        <span>0%</span>
+                        <span>35%</span>
+                        <span>70% MAX</span>
+
+                    </div>
+
+                    <!-- DIRECCION MOTOR 1 -->
+
+                    <div class="direction-status">
+
+                        <span>Sentido de giro</span>
+
+                        <strong id="m1-direction">
+                            Sin confirmar
+                        </strong>
+
+                    </div>
+
+                    <!-- CONTROLES MOTOR 1 -->
+
+                    <div class="control-grid">
+
+                        <button id="m1-left"
+                                class="control-btn"
+                                disabled>
+
+                            <span class="btn-icon">↶</span>
+
+                            Izquierda
+
+                        </button>
+
+                        <button id="m1-right"
+                                class="control-btn"
+                                disabled>
+
+                            <span class="btn-icon">↷</span>
+
+                            Derecha
+
+                        </button>
+
+                        <button id="m1-stop"
+                                class="control-btn stop-btn"
+                                disabled>
+
+                            <span class="btn-icon">■</span>
+
+                            Stop
+
+                        </button>
+
+                        <button id="m1-resume"
+                                class="control-btn resume-btn"
+                                disabled>
+
+                            <span class="btn-icon">▶</span>
+
+                            Continuar
+
+                        </button>
+
+                    </div>
+
+                    <div id="m1-message"
+                         class="motor-message"
+                         aria-live="polite">
+
+                        Esperando conexión
+
+                    </div>
+
+                </article>
+
+                <!-- MOTOR 2: DISCO ALIMENTADOR -->
+
+                <article class="motor-card glass">
+
+                    <div class="card-header">
+
+                        <div class="motor-icon">M2</div>
+
+                        <div class="motor-title">
+
+                            <h3>Motor disco</h3>
+
+                            <p>
+                                Alimentación de canicas
+                            </p>
+
+                        </div>
+
+                        <span id="m2-status"
+                              class="motor-status">
+
+                            Sin conexión
+
+                        </span>
+
+                    </div>
+
+                    <div class="separator"></div>
+
+                    <!-- VELOCIDAD MOTOR 2 -->
+
+                    <div class="speed-header">
+
+                        <label for="m2-speed">
+                            Velocidad PWM
+                        </label>
+
+                        <div class="speed-value">
+                            <span id="m2-speed-value">50</span>%
+                        </div>
+
+                    </div>
+
+                    <input type="range"
+                           id="m2-speed"
+                           class="speed-slider"
+                           min="0"
+                           max="70"
+                           step="1"
+                           value="50"
+                           disabled>
+
+                    <div class="speed-labels">
+
+                        <span>0%</span>
+                        <span>35%</span>
+                        <span>70% MAX</span>
+
+                    </div>
+
+                    <!-- DIRECCION MOTOR 2 -->
+
+                    <div class="direction-status">
+
+                        <span>Sentido de giro</span>
+
+                        <strong id="m2-direction">
+                            Sin confirmar
+                        </strong>
+
+                    </div>
+
+                    <!-- CONTROLES MOTOR 2 -->
+
+                    <div class="control-grid">
+
+                        <button id="m2-left"
+                                class="control-btn"
+                                disabled>
+
+                            <span class="btn-icon">↶</span>
+
+                            Izquierda
+
+                        </button>
+
+                        <button id="m2-right"
+                                class="control-btn"
+                                disabled>
+
+                            <span class="btn-icon">↷</span>
+
+                            Derecha
+
+                        </button>
+
+                        <button id="m2-stop"
+                                class="control-btn stop-btn"
+                                disabled>
+
+                            <span class="btn-icon">■</span>
+
+                            Stop
+
+                        </button>
+
+                        <button id="m2-resume"
+                                class="control-btn resume-btn"
+                                disabled>
+
+                            <span class="btn-icon">▶</span>
+
+                            Continuar
+
+                        </button>
+
+                    </div>
+
+                    <div id="m2-message"
+                         class="motor-message"
+                         aria-live="polite">
+
+                        Esperando conexión
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PARO GENERAL -->
+
+        <button id="stop-all"
+                class="global-stop glass"
+                disabled>
+
+            <span class="btn-icon">■</span>
+
+            Detener todos los motores
+
+        </button>
+
+        <!-- INFORMACION DEL SISTEMA -->
+
+        <footer class="footer">
+
+            <p>SORTER — Marble Classification System</p>
+
+            <p>ESP32 · TB6612FNG · N20</p>
+
+            <p>Análisis de Mecanismos | 2026</p>
+
+        </footer>
+
+    </main>
+
+</body>
+
+</html>
